@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-01-14T10:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Query",
+        "nodeCategory": "input",
+        "description": "User types a message in the chat interface",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "chatbot_agent",
+        "type": "agent",
+        "label": "Chatbot Agent",
+        "nodeCategory": "agent",
+        "description": "Processes user query and generates contextual response",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Response",
+        "nodeCategory": "end",
+        "description": "Bot response displayed in chat",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "chatbot_agent", "label": "User message" },
+      { "source": "chatbot_agent", "target": "output", "label": "Bot response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "693e6eb99188cfbc911c8a8f",
+      "node_id": "chatbot_agent",
+      "name": "Chatbot Agent",
+      "description": "Conversational assistant that responds to user queries with helpful, accurate, and contextual answers. Maintains conversation context across messages.",
+      "agent_role": "Conversational Assistant",
+      "agent_goal": "Provide helpful, accurate, and contextual responses to user queries while maintaining a friendly and professional tone.",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-01-14T10:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
